@@ -1,0 +1,20 @@
+/*
+ * The default palette and metrics live in theme.css, which both public
+ * stylesheet entries import. Keep the named pack and its surface aliases
+ * for hosts that select data-app-theme="default".
+ */
+@layer themes {
+    :where(:root[data-app-theme='default'], :root[data-app-theme='default'] :is([data-ui-scope], [data-ui-theme], [data-ui-density])) {
+        --ui-accent-bright-light: var(--ui-accent-hover-light);
+        --ui-accent-bright-dark: #74c0fc;
+        --ui-accent-bright: light-dark(var(--ui-accent-bright-light), var(--ui-accent-bright-dark));
+        --ui-on-accent-soft-light: #1864ab;
+        --ui-on-accent-soft-dark: #d0ebff;
+        --ui-on-accent-soft: light-dark(var(--ui-on-accent-soft-light), var(--ui-on-accent-soft-dark));
+        --ui-paper-grain: none;
+        --ui-paper-grain-size: auto;
+        --ui-panel-wash: var(--ui-panel-background);
+        --ui-panel-hover-wash: var(--ui-panel-wash);
+        --ui-table-frame-wash: var(--ui-panel-wash);
+    }
+}
