@@ -14,4 +14,6 @@ This app owns its Keel code. The `@keel/*` packages in `packages/keel-*` are thi
 
 ## What this app is
 
-Not written yet. Replace this paragraph with what Principal is for and the first journey a person can complete in it, and link the planning record for that journey. When the first feature lands, add a "Where the first feature lives" paragraph that names it, as the modules in `apps/web/src/modules`, `packages/contracts/src` and `apps/worker/src/modules` do.
+Principal gives one owner an inbox for agent questions. A connection submits a question, the owner answers in the browser, and a later client session retrieves the answer with the original reference. See the [first journey](docs/first-journey.md) for the agreed identity boundary and acceptance checks.
+
+The owner inbox is in `apps/web/src/modules/home`. Its shared schemas and Worker operations are in `packages/contracts/src/inbox` and `apps/worker/src/modules/inbox`. The Worker authenticates the owner through the session module and MCP clients through revocable connection tokens. Run `npm run test:journey` to exercise both entry points together.

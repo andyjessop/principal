@@ -151,6 +151,7 @@ describe("creating an account", () => {
   it("creates the account, starts the session and opens the home page", async () => {
     const app = harness();
     await app.navigate("signUp");
+    app.dispatch(signUpForm.actions.fieldChanged("setupSecret", "test-secret"));
     app.dispatch(signUpForm.actions.fieldChanged("name", "Grace"));
     app.dispatch(signUpForm.actions.fieldChanged("email", "grace@example.com"));
     app.dispatch(signUpForm.actions.fieldChanged("password", "correct-horse"));
@@ -161,6 +162,7 @@ describe("creating an account", () => {
     };
     app.http
       .post("/api/session/sign-up", {
+        setupSecret: "test-secret",
         name: "Grace",
         email: "grace@example.com",
         password: "correct-horse",
@@ -179,6 +181,7 @@ describe("creating an account", () => {
   it("says so when the email already has an account, and keeps what was typed", async () => {
     const app = harness();
     await app.navigate("signUp");
+    app.dispatch(signUpForm.actions.fieldChanged("setupSecret", "test-secret"));
     app.dispatch(signUpForm.actions.fieldChanged("name", "Grace"));
     app.dispatch(signUpForm.actions.fieldChanged("email", "ada@example.com"));
     app.dispatch(signUpForm.actions.fieldChanged("password", "correct-horse"));

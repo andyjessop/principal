@@ -8,12 +8,13 @@ import {
   signUpRoute,
 } from "@principal/contracts/session";
 import { APIError } from "better-auth/api";
+import { drizzle } from "drizzle-orm/d1";
 import type { Context } from "hono";
-
 import type { AppEnv } from "../../env.ts";
 import { declaredProblem } from "../../problem.ts";
 import { csrfTokenFor } from "./csrf.ts";
 import { authFor, requireSession } from "./middleware.ts";
+import { user } from "./schema.ts";
 
 /** Copies the cookies Better Auth set (or cleared) onto our response. */
 function forwardCookies(c: Context<AppEnv>, from: Headers): void {
@@ -79,9 +80,31 @@ export function registerSession(app: OpenAPIHono<AppEnv>): void {
   });
 
   app.openapi(createRoute(signUpRoute), async (c) => {
+    const { setupSecret, ...owner } = c.req.valid("json");
+    if (!c.env.SETUP_SECRET || setupSecret !== c.env.SETUP_SECRET) {
+      return declaredProblem(
+        c,
+        403,
+        "forbidden",
+        "The setup secret is incorrect.",
+      );
+    }
+    const claimed = async (): Promise<boolean> =>
+      (await drizzle(c.env.DB).select({ id: user.id }).from(user).limit(1))
+        .length > 0;
+    const closed = (): never =>
+      declaredProblem(
+        c,
+        409,
+        "installation_claimed",
+        "This installation already has an owner. Sign in to continue.",
+      );
+    if (await claimed()) {
+      return closed();
+    }
     try {
       const { headers, response } = await authFor(c).api.signUpEmail({
-        body: c.req.valid("json"),
+        body: owner,
         headers: c.req.raw.headers,
         returnHeaders: true,
       });
@@ -91,16 +114,8 @@ export function registerSession(app: OpenAPIHono<AppEnv>): void {
       forwardCookies(c, headers);
       return c.json(await publicSession(c, response.user, response.token), 201);
     } catch (error) {
-      if (
-        error instanceof APIError &&
-        String(error.body?.code).includes("USER_ALREADY_EXISTS")
-      ) {
-        return declaredProblem(
-          c,
-          409,
-          "email_taken",
-          "An account with that email already exists.",
-        );
+      if (await claimed()) {
+        return closed();
       }
       throw error;
     }

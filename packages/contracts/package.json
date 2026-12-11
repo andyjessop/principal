@@ -12,6 +12,10 @@
     "./session": {
       "types": "./src/session/public.ts",
       "default": "./src/session/public.ts"
+    },
+    "./inbox": {
+      "types": "./src/inbox/public.ts",
+      "default": "./src/inbox/public.ts"
     }
   },
   "scripts": {

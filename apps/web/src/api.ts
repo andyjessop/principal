@@ -9,6 +9,6 @@ export const api = createApi({
   baseQuery: keelBaseQuery<{ session: { csrfToken: string | null } }>({
     csrf: (state) => state.session.csrfToken,
   }),
-  tagTypes: [],
+  tagTypes: ["Inbox"],
   endpoints: () => ({}),
 });

@@ -19,6 +19,7 @@ const migrations = import.meta.glob("../../migrations/d1/DB/*.sql", {
  * Worker (`worker.ts`) start with the same values.
  */
 export const TEST_VARS: Record<string, string> = {
+  SETUP_SECRET: "fixture-setup",
   BETTER_AUTH_SECRET: "test-only-better-auth-secret-0123456789abcdef",
   CSRF_SECRET: "test-only-csrf-secret-0123456789abcdef0123",
   TRUSTED_ORIGINS: "",

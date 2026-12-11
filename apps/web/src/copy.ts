@@ -36,6 +36,7 @@ export const copy = {
 
   session: {
     fields: {
+      setupSecret: "Installation setup secret",
       name: "Name",
       email: "Email",
       password: "Password",
@@ -67,6 +68,29 @@ export const copy = {
     },
   },
 
+  inbox: {
+    brand: "Principal",
+    title: "Inbox",
+    history: "Answered",
+    agents: "Agent connections",
+    empty: "No questions waiting.",
+    historyEmpty: "Answered questions will appear here.",
+    refresh: "Refresh",
+    loading: "Loading your inbox…",
+    error: "The inbox could not be loaded.",
+    reply: "Your answer",
+    send: "Send answer",
+    label: "Connection name",
+    create: "Create connection",
+    revoke: "Revoke",
+    revoked: "Revoked",
+    token: "Bearer token",
+    endpoint: "MCP endpoint",
+    save: "Copy this token into your agent’s credential store before closing this panel.",
+    dismiss: "Done",
+    failure: "The change could not be saved.",
+    emptyAgents: "Connect an agent to receive your first question.",
+  },
   home: {
     welcome: (name: string | null) => (name ? `Welcome, ${name}` : "Welcome"),
   },

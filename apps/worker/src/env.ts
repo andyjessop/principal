@@ -3,6 +3,7 @@ import type { Actor } from "./modules/session/public.ts";
 /** What Cloudflare binds to the Worker. Secrets come from `.dev.vars` locally. */
 export interface Bindings {
   DB: D1Database;
+  SETUP_SECRET?: string;
   /** Signs the Better Auth session cookie. */
   BETTER_AUTH_SECRET: string;
   /** Keys the HMAC that derives a session's CSRF token. */

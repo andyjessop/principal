@@ -100,6 +100,27 @@ const NameField: FC = () => {
   );
 };
 
+const SetupField: FC = () => {
+  const dispatch = useAppDispatch();
+  const value = useAppSelector(signUpFormTarget.selectors.value("setupSecret"));
+  return (
+    <TextField
+      name="setupSecret"
+      type="password"
+      autoComplete="off"
+      label={copy.session.fields.setupSecret}
+      value={value}
+      onChange={(event) =>
+        dispatch(
+          signUpForm.actions.fieldChanged(
+            "setupSecret",
+            event.currentTarget.value,
+          ),
+        )
+      }
+    />
+  );
+};
 const SignUpEmailField: FC = () => {
   const dispatch = useAppDispatch();
   const value = useAppSelector(signUpFormTarget.selectors.value("email"));
@@ -177,6 +198,7 @@ export const SignUpPage: FC = () => {
         }}
       >
         <Stack className="session-fields">
+          <SetupField />
           <NameField />
           <SignUpEmailField />
           <NewPasswordField />

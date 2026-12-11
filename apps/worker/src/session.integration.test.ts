@@ -1,6 +1,6 @@
 import { problemSchema } from "@principal/contracts/problem";
 import { SESSION_COOKIE, session } from "@principal/contracts/session";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { createApp } from "./app.ts";
 import type { Bindings } from "./env.ts";
@@ -9,10 +9,10 @@ import { TestBrowser } from "./testing/browser.ts";
 import { createTestDatabase, type TestDatabase } from "./testing/database.ts";
 
 let database: TestDatabase;
-beforeAll(async () => {
+beforeEach(async () => {
   database = await createTestDatabase();
 });
-afterAll(() => database.dispose());
+afterEach(() => database.dispose());
 
 /**
  * The app with one extra route behind `requireSession`, the way a feature's
@@ -116,12 +116,25 @@ describe("sessions", () => {
     expect(unknown.code).toBe("invalid_credentials");
   });
 
+  it("allows exactly one of two simultaneous installation claims", async () => {
+    const attempts = await Promise.all([
+      browser().signUp("First", email("first")),
+      browser().signUp("Second", email("second")),
+    ]);
+    expect(attempts.map((attempt) => attempt.status).sort()).toEqual([
+      201, 409,
+    ]);
+    expect(
+      attempts.find((attempt) => attempt.status === 409)?.setCookies,
+    ).toEqual([]);
+  });
+
   it("refuses a second account for the same email", async () => {
     const address = email("dup");
     await browser().signUp("First", address);
     const again = await browser().signUp("Second", address);
     expect(again.status).toBe(409);
-    expect(again.code).toBe("email_taken");
+    expect(again.code).toBe("installation_claimed");
   });
 
   it("rejects a weak password as a 400 problem that does not echo it", async () => {

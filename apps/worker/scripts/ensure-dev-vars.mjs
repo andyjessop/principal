@@ -20,6 +20,7 @@ if (existsSync(target)) {
       /^([A-Z][A-Z0-9_]*_SECRET)=replace-with.*$/gm,
       (_line, name) => `${name}=${secret()}`,
     ),
+    { mode: 0o600 },
   );
   console.log("Created .dev.vars with fresh random secrets.");
 }

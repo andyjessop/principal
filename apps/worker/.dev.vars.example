@@ -11,3 +11,5 @@ CSRF_SECRET=replace-with-another-32-random-characters
 # Worker needs its own origin here, because the browser still sends
 # Origin: http://localhost:5173.
 TRUSTED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+
+SETUP_SECRET=replace-with-random-setup-secret

@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@hono/zod-openapi": "1.6.3",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@principal/contracts": "*",
     "better-auth": "1.7.29",
     "drizzle-orm": "0.45.4",

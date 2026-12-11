@@ -185,9 +185,11 @@ export type SignUpValues = SignUpInput;
 
 export const signUpForm = defineForm<SignUpValues>({
   name: "signUpForm",
-  initialValues: { name: "", email: "", password: "" },
+  initialValues: { setupSecret: "", name: "", email: "", password: "" },
   validateOn: ["blur", "submit"],
   fields: {
+    setupSecret: (value) =>
+      value ? undefined : copy.session.fields.setupSecret,
     name: (value) =>
       value.trim() === "" ? copy.session.validation.nameMissing : undefined,
     email: (value) =>

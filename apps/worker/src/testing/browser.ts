@@ -134,7 +134,7 @@ export class TestBrowser {
     password = "correct horse",
   ): Promise<Reply> {
     const reply = await this.post("/api/session/sign-up", {
-      json: { name, email, password },
+      json: { setupSecret: this.env.SETUP_SECRET, name, email, password },
     });
     this.csrfToken =
       (reply.body as { csrfToken?: string } | undefined)?.csrfToken ?? null;

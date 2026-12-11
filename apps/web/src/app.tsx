@@ -6,6 +6,7 @@ import "@keel/ds/themes/default.css";
 // Each module's styles are loaded here, the one place that is only ever bundled
 // for a browser, so the modules themselves import cleanly in Node.
 import "./modules/session/session.css";
+import "./folio.css";
 import type { FC } from "react";
 
 import { copy } from "./copy.ts";

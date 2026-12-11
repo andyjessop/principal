@@ -42,7 +42,7 @@ export const problems = {
   ...commonProblems,
   401: problemOf(401, z.literal("unauthenticated")),
   403: problemOf(403, z.enum(["forbidden", "csrf_invalid"])),
-  409: problemOf(409, z.literal("email_taken")),
+  409: problemOf(409, z.enum(["email_taken", "installation_claimed"])),
 } as const;
 
 export const securityRequirements: {

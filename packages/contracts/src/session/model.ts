@@ -20,6 +20,7 @@ export const signInInput = z.strictObject({
   password: z.string().min(1).max(128),
 });
 export const signUpInput = z.strictObject({
+  setupSecret: z.string().min(1).max(256),
   name: z.string().trim().min(1).max(200),
   email: z.email().max(320),
   password: z.string().min(8).max(128),

@@ -4,6 +4,7 @@ import { csrfScheme, sessionScheme } from "@principal/contracts/session";
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import type { AppEnv } from "./env.ts";
+import { registerInbox } from "./modules/inbox/public.ts";
 import { registerSession, sameOriginGuard } from "./modules/session/public.ts";
 import { problem } from "./problem.ts";
 
@@ -63,6 +64,7 @@ export function createApp(): OpenAPIHono<AppEnv> {
   app.use("/api/*", sameOriginGuard);
 
   registerSession(app);
+  registerInbox(app);
 
   app.openAPIRegistry.registerComponent(
     "securitySchemes",

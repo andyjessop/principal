@@ -1,6 +1,6 @@
 # Principal
 
-A Keel application: a React/Redux web client, a Cloudflare Worker and shared contracts. The Keel packages it uses are part of this repository.
+Principal gives one person an inbox for questions from their agents. An agent can disconnect as soon as it has a request reference. A later session using the same connection can retrieve the owner’s answer.
 
 Started from andyjessop/keel at `c3babbd5c8525bc5079baf78631e3474cc2eed8a` on `2026-12-11`.
 
@@ -34,8 +34,32 @@ npm run dev:worker       # the Worker, serving the built client and /api from on
 
 Build the web client first (`npm run build -w apps/web`) so the Worker has assets to serve. `npm run dev` starts the Vite dev server for the client alone. `npm run dev:worker` applies the D1 migrations to a local database before it starts Wrangler.
 
-## Sign-in
+## Claim the installation
 
-Created with `--with-auth`. People can sign up, sign in and sign out. The `session` module was copied from the Notes example into all three runtimes (`packages/contracts/src/session`, `apps/worker/src/modules/session` and `apps/web/src/modules/session`), together with its first D1 migration (the Better Auth tables, `apps/worker/migrations/d1/DB`). It is now this app's code: change it here, and read `apps/notes` in andyjessop/keel and the `keel-auth` skill for how the rest of an app builds on it. `apps/web/src/modules/home` is a placeholder first screen; replace it with the app's own. The Worker needs the secrets in `apps/worker/.dev.vars` (`npm run dev:vars -w @principal/worker` creates it with random values; `npm run dev:worker` does that for you).
+Open the local address printed by Wrangler and choose **Create an account**. Enter the installation’s `SETUP_SECRET` from the locally generated `apps/worker/.dev.vars`, your name, email and a password. The first successful claim closes registration. Subsequent visits use email and password. Keep the local secrets file private.
 
-This is its own npm project with its own `package-lock.json`; commit it. `packages/keel-*` is the app's code: nothing pins it to Keel, and `npm run check` does not run those packages' own tests, which live in andyjessop/keel. To bring in a later change from there, follow the `keel-maintain` skill, starting from the commit above.
+## Connect an agent and answer its first question
+
+1. In **Agent connections**, enter a recognisable name and choose **Create connection**. Copy the endpoint and bearer token to your MCP client. Use Streamable HTTP and send the token in the HTTP `Authorization` header as `Bearer <token>`. Give each agent its own connection.
+2. Call `submit_question` with the following arguments. Save the returned `reference`. If the reply is lost, send the same arguments with the same retry reference. Reusing the reference with different content returns an error.
+3. You can now close the client. Open **Inbox**, choose **Refresh** or wait for the next refresh, and read the question and its source. Enter your answer and choose **Send answer**. The question moves to **Answered**.
+4. Start a fresh MCP session with the same token. Call `get_request` with `{"reference":"<returned reference>"}`. The result includes the original question, its status and your answer. A different connection cannot read it. **Revoke** ends that connection’s access and preserves the owner’s history.
+
+```json
+{
+  "retryReference": "release-window-1",
+  "title": "Release window",
+  "question": "Which morning should we schedule the release for?"
+}
+```
+
+## Run the acceptance test
+
+```sh
+npx playwright install chromium
+npm run test:journey
+```
+
+The test builds the browser client and starts its own local Worker and empty D1 database. It claims the installation, signs out and in, creates two connections through the browser, and uses the official MCP TypeScript SDK for submission, retry, reconnection and retrieval. The test removes its database afterwards. It can run alongside your installation.
+
+The first slice covers questions and text answers. The [first journey](docs/first-journey.md) records its scope and storage decisions.

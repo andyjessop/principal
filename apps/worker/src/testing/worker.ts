@@ -35,20 +35,27 @@ export interface TestWorker {
 }
 
 export interface StartOptions {
+  webAssets?: boolean;
   /** Reuse the state of an earlier run. Omit it for an empty one. */
   stateDir?: string;
   /** Extra variables, such as a module's failure switches. */
   vars?: Record<string, string>;
 }
 
-function writeConfig(dir: string, vars: Record<string, string>): string {
+function writeConfig(
+  dir: string,
+  vars: Record<string, string>,
+  webAssets = false,
+): string {
   mkdirSync(join(dir, "assets"), { recursive: true });
   const config = {
     name: "principal-test",
     main: join(workerRoot, "src/index.ts"),
     compatibility_date: "2026-11-29",
     assets: {
-      directory: join(dir, "assets"),
+      directory: webAssets
+        ? join(workerRoot, "../web/dist")
+        : join(dir, "assets"),
       not_found_handling: "single-page-application",
       run_worker_first: ["/api/*"],
     },
@@ -72,7 +79,7 @@ export async function startTestWorker(
 ): Promise<TestWorker> {
   const stateDir =
     options.stateDir ?? mkdtempSync(join(tmpdir(), "keel-worker-"));
-  const config = writeConfig(stateDir, options.vars ?? {});
+  const config = writeConfig(stateDir, options.vars ?? {}, options.webAssets);
   const persist = join(stateDir, "state");
   if (options.stateDir === undefined) {
     // The same migrations `npm run db:migrate` applies, to an empty D1.

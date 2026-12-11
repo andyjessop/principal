@@ -16,7 +16,8 @@
     "lint": "biome check --error-on-warnings biome.json tsconfig.base.json package.json && npm run lint -w packages/contracts -w apps/web -w apps/worker",
     "test": "npm run test -w packages/contracts -w apps/web -w apps/worker",
     "typecheck": "npm run typecheck -w packages/contracts -w apps/web -w apps/worker",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "test:journey": "npm run build -w apps/web && npm exec -w apps/worker -- vitest run --config journey/vitest.config.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.12",
@@ -27,6 +28,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "5.2.0",
     "happy-dom": "^20.0.0",
+    "playwright": "1.65.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-redux": "9.3.0",
@@ -35,7 +37,7 @@
     "uplot": "1.6.32",
     "vite": "8.2.2",
     "vitest": "4.1.11",
-    "zod": "4.6.5"
+    "zod": "4.6.6"
   },
   "overrides": {
     "vitest": "4.1.11"

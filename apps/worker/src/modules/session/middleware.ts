@@ -14,7 +14,11 @@ const UNSAFE = new Set(["POST", "PUT", "PATCH", "DELETE"]);
  * session yet, so there is no CSRF token to send. A request to either of them
  * that does name an Origin must name an allowed one.
  */
-const PUBLIC_UNSAFE = new Set(["/api/session", "/api/session/sign-up"]);
+const PUBLIC_UNSAFE = new Set([
+  "/api/session",
+  "/api/session/sign-up",
+  "/api/mcp",
+]);
 
 /** Better Auth for this request. */
 export function authFor(c: Context<AppEnv>): Auth {

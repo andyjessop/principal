@@ -11,7 +11,7 @@ import {
   signUpForm,
   signUpFormTarget,
 } from "./modules/session/redux.ts";
-import { recorder } from "./recorder.ts";
+
 import { resolver } from "./requirements.ts";
 import { type AppRouter, router } from "./router.ts";
 
@@ -59,7 +59,9 @@ export function createAppStore(options: AppStoreOptions = {}) {
         // Module middleware goes here, for modules that have reactions.
       ),
     enhancers: (getDefault) =>
-      getDefault().concat((options.recorder ?? recorder).enhancer),
+      options.recorder
+        ? getDefault().concat(options.recorder.enhancer)
+        : getDefault(),
   });
 }
 

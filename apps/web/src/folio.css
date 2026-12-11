@@ -1,0 +1,206 @@
+@layer themes {
+  /* Folio — mood board tokens. No component or application structure implied. */
+  :root {
+    --folio-paper: #f6f3ed;
+    --folio-surface: #fffdf8;
+    --folio-surface-muted: #efebe2;
+    --folio-ink: #302c25;
+    --folio-ink-muted: #72695d;
+    --folio-line: #d8d0c1;
+    --folio-control-line: #918473;
+    --folio-accent: #9c492f;
+    --folio-accent-hover: #843c27;
+    --folio-on-accent: #ffffff;
+    --folio-tint: #ece4d7;
+    --folio-art: #e5d8c3;
+    --folio-positive: #46634f;
+    --folio-positive-tint: #e9eee5;
+    --folio-caution: #795a2d;
+    --folio-caution-tint: #f4ebd8;
+    --folio-negative: #983f35;
+    --folio-negative-tint: #f7e9e3;
+    --folio-font-display: Georgia, "Times New Roman", serif;
+    --folio-font-body:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --folio-font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    --folio-text-xs: 0.75rem;
+    --folio-text-sm: 0.875rem;
+    --folio-text-body: 1rem;
+    --folio-text-lg: 1.125rem;
+    --folio-heading-sm: 1.5rem;
+    --folio-heading-md: 2rem;
+    --folio-heading-lg: 3rem;
+    --folio-line-body: 1.55;
+    --folio-line-heading: 1.13;
+    --folio-space-1: 0.25rem;
+    --folio-space-2: 0.5rem;
+    --folio-space-3: 0.75rem;
+    --folio-space-4: 1rem;
+    --folio-space-6: 1.5rem;
+    --folio-space-8: 2rem;
+    --folio-space-12: 3rem;
+    --folio-space-16: 4rem;
+    --folio-radius-control: 0.5rem;
+    --folio-radius-card: 0.75rem;
+    --folio-radius-frame: 1rem;
+    --folio-radius-pill: 999px;
+    --folio-shadow-raised: 0 8px 28px rgb(48 44 37 / 7%);
+    --folio-focus-ring: 0 0 0 3px #f6f3ed, 0 0 0 5px #9c492f;
+    --folio-content-max: 76rem;
+    --folio-reading-max: 64ch;
+  }
+}
+@layer app {
+  body {
+    margin: 0;
+    background: var(--folio-paper);
+    color: var(--folio-ink);
+    font-family: var(--folio-font-body);
+  }
+  .folio {
+    max-width: var(--folio-content-max);
+    margin: auto;
+    padding: var(--folio-space-6);
+  }
+  .folio header,
+  .section-title,
+  .folio li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--folio-space-3);
+  }
+  .folio header {
+    padding-block: var(--folio-space-3);
+    border-bottom: 1px solid var(--folio-line);
+  }
+  .folio header strong,
+  .folio h1,
+  .folio h2,
+  .folio h3 {
+    font-family: var(--folio-font-display);
+    font-weight: 500;
+    line-height: var(--folio-line-heading);
+  }
+  .folio header strong,
+  .folio h2 {
+    font-size: var(--folio-heading-md);
+  }
+  .folio h1 {
+    font-size: var(--folio-heading-lg);
+  }
+  .folio h3 {
+    font-size: var(--folio-heading-sm);
+    margin-block: var(--folio-space-2);
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    gap: var(--folio-space-12);
+    align-items: start;
+  }
+  .card,
+  .folio aside,
+  .credential,
+  .session-sign-in {
+    background: var(--folio-surface);
+    border: 1px solid var(--folio-line);
+    border-radius: var(--folio-radius-card);
+    padding: var(--folio-space-6);
+    margin-block: var(--folio-space-4);
+  }
+  .folio aside {
+    margin-top: var(--folio-space-8);
+    border-radius: var(--folio-radius-frame);
+  }
+  .folio aside h2 {
+    margin-top: 0;
+    font-size: var(--folio-heading-sm);
+  }
+  .folio p,
+  .folio blockquote {
+    line-height: var(--folio-line-body);
+  }
+  .folio .source {
+    color: var(--folio-accent);
+    margin: 0;
+    font-size: var(--folio-text-sm);
+  }
+  .prose,
+  .folio h3,
+  .folio li {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .folio blockquote {
+    margin-inline: 0;
+    padding-inline-start: var(--folio-space-4);
+    border-inline-start: 3px solid var(--folio-accent);
+  }
+  .folio form,
+  .folio label,
+  .credential {
+    display: grid;
+    gap: var(--folio-space-2);
+  }
+  .folio form {
+    margin-block: var(--folio-space-4);
+  }
+  .folio label {
+    font-size: var(--folio-text-sm);
+  }
+  .folio input,
+  .folio textarea {
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+    border: 1px solid var(--folio-control-line);
+    border-radius: var(--folio-radius-control);
+    padding: var(--folio-space-3);
+    color: var(--folio-ink);
+    background: var(--folio-surface);
+  }
+  .folio textarea {
+    resize: vertical;
+  }
+  .folio button {
+    justify-self: start;
+    cursor: pointer;
+    background: var(--folio-accent);
+    color: var(--folio-on-accent);
+    font: inherit;
+    border: 1px solid transparent;
+    border-radius: var(--folio-radius-control);
+    padding: var(--folio-space-2) var(--folio-space-4);
+  }
+  .folio button.quiet {
+    background: transparent;
+    color: var(--folio-accent);
+    border-color: var(--folio-line);
+  }
+  .folio button:disabled {
+    opacity: 0.55;
+  }
+  .folio ul {
+    padding: 0;
+  }
+  .folio li {
+    border-bottom: 1px solid var(--folio-line);
+    padding-block: var(--folio-space-2);
+  }
+  .session-sign-in {
+    margin: var(--folio-space-12) auto;
+    padding: var(--folio-space-6);
+    width: min(90vw, 24rem);
+    box-sizing: border-box;
+  }
+  @media (max-width: 46rem) {
+    .columns {
+      grid-template-columns: 1fr;
+      gap: var(--folio-space-2);
+    }
+    .folio {
+      padding: var(--folio-space-4);
+    }
+  }
+}
